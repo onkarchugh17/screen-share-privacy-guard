@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Share Privacy Guard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">🛡️</span>
+        <div>
+          <h1>Privacy Guard</h1>
+          <p class="subtitle">Screen Share Protection</p>
+        </div>
+      </div>
+      <button id="open-options" class="icon-btn" title="Advanced Settings">⚙️</button>
+    </header>
+
+    <section id="status-card" class="status-card standby">
+      <div class="status-top">
+        <div>
+          <div class="status-badge">
+            <span class="dot"></span>
+            <span id="status-label">Standby</span>
+          </div>
+          <p id="status-sub" class="status-sub">Ready for screen share (Alt+Shift+P)</p>
+        </div>
+        <label class="switch big" title="Toggle Privacy Guard">
+          <input type="checkbox" id="master-toggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-value" id="protected-tabs-count">0</span>
+          <span class="stat-label">Other Tabs Masked</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="blurred-items-count">0</span>
+          <span class="stat-label">Items Blurred Here</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="presets-bar" aria-label="Quick Profiles">
+      <button class="preset-pill" data-profile="pair_programming" type="button">👨‍💻 Pair Dev</button>
+      <button class="preset-pill" data-profile="client_demo" type="button">💼 Client Demo</button>
+      <button class="preset-pill" data-profile="live_streaming" type="button">📡 Live Stream</button>
+    </section>
+
+    <section class="actions-grid">
+      <button id="btn-pick-blur" class="action-btn" title="Click any element on page to blur (Alt+Shift+B)">
+        <span>🎯</span> Pick to Blur
+      </button>
+      <button id="btn-spotlight" class="action-btn" title="Show only one element, blur the rest">
+        <span>🔦</span> Spotlight
+      </button>
+      <button id="btn-reveal-tab" class="action-btn" title="Reveal or lock current tab curtain (Alt+Shift+R)">
+        <span>👁</span> Reveal Tab
+      </button>
+      <button id="btn-panic-curtain" class="action-btn panic" title="Instantly hide current tab behind curtain (Alt+Shift+X)">
+        <span>🚨</span> Panic Curtain
+      </button>
+      <button id="btn-whitelist-site" class="action-btn full-span">
+        <span>🌐</span> <span id="whitelist-label">Trust Current Site</span>
+      </button>
+    </section>
+
+    <section class="section">
+      <h2>Other Tabs &amp; Call Hygiene</h2>
+      <label class="toggle-row">
+        <span>Auto-detect browser screen share</span>
+        <input type="checkbox" data-setting="autoDetectScreenShare">
+      </label>
+      <label class="toggle-row">
+        <span>Mask other tab titles, meta &amp; favicons</span>
+        <input type="checkbox" data-setting="maskOtherTabs">
+      </label>
+      <label class="toggle-row">
+        <span>Block website notification popups</span>
+        <input type="checkbox" data-setting="blockNotifications">
+      </label>
+      <label class="toggle-row">
+        <span>Bookmarks Bar shortcut reminder HUD</span>
+        <input type="checkbox" data-setting="showBookmarksHint">
+      </label>
+      <div class="select-row">
+        <span>Background tab curtain</span>
+        <select id="curtain-mode">
+          <option value="sensitive">Sensitive Sites</option>
+          <option value="all_non_whitelisted">All Unwhitelisted</option>
+          <option value="off">Off</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Sensitive Info Auto-Blur</h2>
+      <label class="toggle-row">
+        <span>Emails</span>
+        <input type="checkbox" data-setting="blurEmails">
+      </label>
+      <label class="toggle-row">
+        <span>Phone Numbers</span>
+        <input type="checkbox" data-setting="blurPhones">
+      </label>
+      <label class="toggle-row">
+        <span>API Keys, Tokens &amp; Passwords</span>
+        <input type="checkbox" data-setting="blurSecrets">
+      </label>
+      <label class="toggle-row">
+        <span>Cards &amp; UPI IDs</span>
+        <input type="checkbox" data-setting="blurCardsAndUpi">
+      </label>
+      <label class="toggle-row">
+        <span>Currency &amp; Balances (₹, $, €)</span>
+        <input type="checkbox" data-setting="blurCurrency">
+      </label>
+      <label class="toggle-row">
+        <span>IPv4 Addresses</span>
+        <input type="checkbox" data-setting="blurIpAddresses">
+      </label>
+      <label class="toggle-row">
+        <span>Chat &amp; Inbox Sidebars (Gmail, WA, AI)</span>
+        <input type="checkbox" data-setting="blurSiteSidebars">
+      </label>
+      <label class="toggle-row">
+        <span>Search History Dropdowns (Google, YT, GH)</span>
+        <input type="checkbox" data-setting="blurSearchHistory">
+      </label>
+      <label class="toggle-row">
+        <span>Dev &amp; SaaS Badges (AWS, GCP, Stripe, GH)</span>
+        <input type="checkbox" data-setting="blurDevSaaS">
+      </label>
+    </section>
+
+    <section class="section">
+      <h2>Quick Keywords &amp; Regex</h2>
+      <form id="keyword-form" class="keyword-form">
+        <input type="text" id="keyword-input" placeholder="Word or /regex/i (e.g. /EMP-\d+/i)" autocomplete="off">
+        <button type="submit" class="btn-add">+ Add</button>
+      </form>
+      <p id="keyword-error" class="keyword-error" hidden></p>
+      <div id="keyword-chips" class="keyword-chips"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Hold <strong>Alt + Hover</strong> to peek</span>
+      <a href="#" id="footer-settings-link">Rules &amp; Export →</a>
+    </footer>
+  </div>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/detectors.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

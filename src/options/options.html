@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Share Privacy Guard — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <h1>🛡️ Screen Share Privacy Guard</h1>
+        <p>Configure tab masking, call hygiene, sensitive data rules, custom keywords, and site exceptions.</p>
+      </div>
+      <span id="save-toast" class="toast">Saved</span>
+    </header>
+
+    <section class="card">
+      <h2>Other Tabs Masking (Title, Meta &amp; Favicon)</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>Tab Mask Style</span>
+          <select id="mask-preset">
+            <option value="lock">🔒 Private Tab</option>
+            <option value="dots">••••••••••••</option>
+            <option value="blocks">████████████</option>
+            <option value="work">Workspace Tab</option>
+            <option value="custom">Custom Text</option>
+          </select>
+        </label>
+        <label class="field" id="custom-title-field">
+          <span>Custom Masked Tab Title</span>
+          <input type="text" id="custom-mask-title" placeholder="e.g. Research Tab">
+        </label>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" data-setting="maskTabTitle"> Mask Browser Tab Title (<code>document.title</code>)</label>
+        <label><input type="checkbox" data-setting="maskMetaTags"> Mask Meta Title &amp; Description (<code>meta[name="description"]</code>, <code>og:*</code>)</label>
+        <label><input type="checkbox" data-setting="maskFavicon"> Replace Other Tabs' Favicons with Neutral Lock Icon</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Blur Appearance, Call Hygiene &amp; Smart Presets</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>Blur Strength: <strong id="blur-val">8px</strong></span>
+          <input type="range" id="blur-intensity" min="3" max="18" step="1">
+        </label>
+        <label class="field">
+          <span>Peek Blurred Text</span>
+          <select id="peek-behavior">
+            <option value="alt_hover">Hold Alt + Hover (Safest)</option>
+            <option value="hover">Hover Only</option>
+            <option value="never">Never Peek</option>
+          </select>
+        </label>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" data-setting="blurPasswordInputs"> Always blur password inputs</label>
+        <label><input type="checkbox" data-setting="blurSearchHistory"> Blur Search History dropdowns (Google, YouTube, GitHub)</label>
+        <label><input type="checkbox" data-setting="blurDevSaaS"> Blur Developer &amp; SaaS account badges / balances (AWS, GCP, Stripe, Vercel, Supabase, GitHub)</label>
+        <label><input type="checkbox" data-setting="blockNotifications"> Block website Notification popups during screen share</label>
+        <label><input type="checkbox" data-setting="showBookmarksHint"> Show Bookmarks Bar shortcut reminder HUD when Guard starts</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Custom Sensitive Keywords &amp; Regex</h2>
+      <p class="hint">Add one word, phrase, or regex pattern per line (wrap regex in slashes like <code>/EMP-\d{4}/i</code>). Matching text is automatically blurred during screen sharing.</p>
+      <textarea id="custom-keywords" rows="4" placeholder="Acme Corp&#10;Project Phoenix&#10;/EMP-\d{4}/i&#10;/INV-[A-Z0-9]{5,}/"></textarea>
+      <p id="keywords-error" class="error-hint" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Domain Rules</h2>
+      <div class="grid-2">
+        <label class="field">
+          <span>Trusted / Whitelisted Domains (Never blur)</span>
+          <textarea id="whitelisted-domains" rows="5" placeholder="localhost&#10;docs.google.com"></textarea>
+        </label>
+        <label class="field">
+          <span>Always Curtain Domains (Full blur curtain)</span>
+          <textarea id="always-protect-domains" rows="5" placeholder="mybank.com&#10;crm.company.com"></textarea>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Saved Click-to-Blur Elements</h2>
+          <p class="hint">Elements you clicked with the 🎯 Pick to Blur tool.</p>
+        </div>
+        <button id="clear-all-selectors" class="btn-danger" type="button">Clear All</button>
+      </div>
+      <div id="custom-selectors-list" class="selectors-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Backup &amp; Transfer Rules (JSON)</h2>
+      <p class="hint">Export your keywords, regex patterns, domain lists, and saved selectors to a JSON file or import them on another browser.</p>
+      <div class="backup-row">
+        <button id="export-rules" class="btn-secondary" type="button">↓ Export Rules JSON</button>
+        <button id="import-rules-btn" class="btn-secondary" type="button">↑ Import Rules JSON</button>
+        <input id="import-rules-file" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p id="import-error" class="error-hint" hidden></p>
+    </section>
+
+    <div class="actions-bar">
+      <button id="reset-defaults" class="btn-secondary" type="button">Reset to Defaults</button>
+      <button id="save-btn" class="btn-primary" type="button">Save Settings</button>
+    </div>
+  </main>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="../shared/detectors.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

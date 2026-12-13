@@ -1,0 +1,296 @@
+:root {
+  --sspg-blur: 8px;
+}
+
+.sspg-blur-inline,
+.sspg-blur-el {
+  filter: blur(var(--sspg-blur, 8px)) !important;
+  transition: filter 0.14s ease !important;
+  user-select: none !important;
+}
+
+.sspg-blur-inline {
+  display: inline-block !important;
+  border-radius: 3px !important;
+  padding: 0 2px !important;
+}
+
+/* Peek behaviors */
+html[data-sspg-peek="hover"] .sspg-blur-inline:hover,
+html[data-sspg-peek="hover"] .sspg-blur-el:hover,
+html[data-sspg-peek="alt_hover"][data-sspg-alt="1"] .sspg-blur-inline:hover,
+html[data-sspg-peek="alt_hover"][data-sspg-alt="1"] .sspg-blur-el:hover {
+  filter: none !important;
+  user-select: text !important;
+}
+
+/* Site-specific sidebar & chat protections */
+html[data-sspg-sidebars="1"][data-sspg-site="gmail"] tr.zA .y6,
+html[data-sspg-sidebars="1"][data-sspg-site="gmail"] tr.zA .y2,
+html[data-sspg-sidebars="1"][data-sspg-site="gmail"] tr.zA .yW,
+html[data-sspg-sidebars="1"][data-sspg-site="gmail"] a[aria-label*="Google Account"] {
+  filter: blur(var(--sspg-blur, 8px)) !important;
+  transition: filter 0.14s ease !important;
+}
+
+html[data-sspg-sidebars="1"][data-sspg-site="whatsapp"] #pane-side,
+html[data-sspg-sidebars="1"][data-sspg-site="whatsapp"] header [data-testid="conversation-info-header-chat-title"] {
+  filter: blur(var(--sspg-blur, 8px)) !important;
+  transition: filter 0.14s ease !important;
+}
+
+html[data-sspg-sidebars="1"][data-sspg-site="slack"] [data-qa="channel_sidebar"],
+html[data-sspg-sidebars="1"][data-sspg-site="slack"] .p-channel_sidebar {
+  filter: blur(var(--sspg-blur, 8px)) !important;
+  transition: filter 0.14s ease !important;
+}
+
+html[data-sspg-sidebars="1"][data-sspg-site="discord"] nav[aria-label*="Private channels"],
+html[data-sspg-sidebars="1"][data-sspg-site="discord"] [class*="privateChannels"] {
+  filter: blur(var(--sspg-blur, 8px)) !important;
+  transition: filter 0.14s ease !important;
+}
+
+html[data-sspg-sidebars="1"][data-sspg-site="telegram"] #column-left,
+html[data-sspg-sidebars="1"][data-sspg-site="telegram"] .chat-list {
+  filter: blur(var(--sspg-blur, 8px)) !important;
+  transition: filter 0.14s ease !important;
+}
+
+html[data-sspg-sidebars="1"][data-sspg-site="ai"] nav a[href*="/c/"],
+html[data-sspg-sidebars="1"][data-sspg-site="ai"] nav a[href*="/chat/"],
+html[data-sspg-sidebars="1"][data-sspg-site="ai"] [data-testid="history-item"] {
+  filter: blur(var(--sspg-blur, 8px)) !important;
+  transition: filter 0.14s ease !important;
+}
+
+html[data-sspg-sidebars="1"][data-sspg-peek="hover"] tr.zA .y6:hover,
+html[data-sspg-sidebars="1"][data-sspg-peek="hover"] tr.zA .y2:hover,
+html[data-sspg-sidebars="1"][data-sspg-peek="hover"] tr.zA .yW:hover,
+html[data-sspg-sidebars="1"][data-sspg-peek="hover"] #pane-side:hover,
+html[data-sspg-sidebars="1"][data-sspg-peek="hover"] nav a[href*="/c/"]:hover,
+html[data-sspg-sidebars="1"][data-sspg-peek="alt_hover"][data-sspg-alt="1"] tr.zA .y6:hover,
+html[data-sspg-sidebars="1"][data-sspg-peek="alt_hover"][data-sspg-alt="1"] tr.zA .y2:hover,
+html[data-sspg-sidebars="1"][data-sspg-peek="alt_hover"][data-sspg-alt="1"] tr.zA .yW:hover,
+html[data-sspg-sidebars="1"][data-sspg-peek="alt_hover"][data-sspg-alt="1"] #pane-side:hover,
+html[data-sspg-sidebars="1"][data-sspg-peek="alt_hover"][data-sspg-alt="1"] nav a[href*="/c/"]:hover {
+  filter: none !important;
+}
+
+/* Search History & Autocomplete Dropdown Blur */
+html[data-sspg-search="1"][data-sspg-site="google"] [role="listbox"],
+html[data-sspg-search="1"][data-sspg-site="google"] .erkvQe,
+html[data-sspg-search="1"][data-sspg-site="google"] .OBMEnb,
+html[data-sspg-search="1"][data-sspg-site="youtube"] ytd-searchbox [role="listbox"],
+html[data-sspg-search="1"][data-sspg-site="youtube"] .sbsb_a,
+html[data-sspg-search="1"][data-sspg-site="youtube"] .ytSearchboxComponentSuggestionsContainer,
+html[data-sspg-search="1"][data-sspg-site="github"] #query-builder-test-results {
+  filter: blur(var(--sspg-blur, 8px)) !important;
+  transition: filter 0.14s ease !important;
+}
+
+html[data-sspg-search="1"][data-sspg-peek="hover"] [role="listbox"]:hover,
+html[data-sspg-search="1"][data-sspg-peek="alt_hover"][data-sspg-alt="1"] [role="listbox"]:hover {
+  filter: none !important;
+}
+
+/* Developer & SaaS Demo Protections */
+html[data-sspg-dev="1"][data-sspg-site="aws"] #nav-usernameMenu,
+html[data-sspg-dev="1"][data-sspg-site="aws"] [data-testid="awsc-nav-account-menu-button"],
+html[data-sspg-dev="1"][data-sspg-site="gcp"] [data-test-id="project-switcher"],
+html[data-sspg-dev="1"][data-sspg-site="gcp"] a[aria-label*="Google Account"],
+html[data-sspg-dev="1"][data-sspg-site="stripe"] [data-testid="balance"],
+html[data-sspg-dev="1"][data-sspg-site="stripe"] .db-BalanceSummary,
+html[data-sspg-dev="1"][data-sspg-site="stripe"] [data-testid*="api-key"],
+html[data-sspg-dev="1"][data-sspg-site="vercel"] [data-testid*="env-var"],
+html[data-sspg-dev="1"][data-sspg-site="supabase"] [data-testid*="api-key"],
+html[data-sspg-dev="1"][data-sspg-site="github"] .AppHeader-user,
+html[data-sspg-dev="1"][data-sspg-site="github"] [data-testid="user-profile-avatar"] {
+  filter: blur(var(--sspg-blur, 8px)) !important;
+  transition: filter 0.14s ease !important;
+}
+
+html[data-sspg-dev="1"][data-sspg-peek="hover"] #nav-usernameMenu:hover,
+html[data-sspg-dev="1"][data-sspg-peek="hover"] [data-testid="awsc-nav-account-menu-button"]:hover,
+html[data-sspg-dev="1"][data-sspg-peek="hover"] [data-testid="balance"]:hover,
+html[data-sspg-dev="1"][data-sspg-peek="hover"] .AppHeader-user:hover,
+html[data-sspg-dev="1"][data-sspg-peek="alt_hover"][data-sspg-alt="1"] #nav-usernameMenu:hover,
+html[data-sspg-dev="1"][data-sspg-peek="alt_hover"][data-sspg-alt="1"] [data-testid="awsc-nav-account-menu-button"]:hover,
+html[data-sspg-dev="1"][data-sspg-peek="alt_hover"][data-sspg-alt="1"] [data-testid="balance"]:hover,
+html[data-sspg-dev="1"][data-sspg-peek="alt_hover"][data-sspg-alt="1"] .AppHeader-user:hover {
+  filter: none !important;
+}
+
+/* Full-page Privacy Curtain */
+#sspg-curtain-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483646 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(11, 15, 25, 0.72) !important;
+  backdrop-filter: blur(26px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(140%) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  color: #f8fafc !important;
+  padding: 24px !important;
+}
+
+#sspg-curtain-card {
+  max-width: 420px !important;
+  width: 100% !important;
+  background: rgba(17, 24, 39, 0.92) !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  border-radius: 16px !important;
+  padding: 28px 24px !important;
+  text-align: center !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+}
+
+#sspg-curtain-icon {
+  font-size: 38px !important;
+  line-height: 1 !important;
+  margin-bottom: 12px !important;
+}
+
+#sspg-curtain-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  margin: 0 0 8px 0 !important;
+  color: #f8fafc !important;
+}
+
+#sspg-curtain-desc {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+  margin: 0 0 20px 0 !important;
+  color: #cbd5e1 !important;
+}
+
+#sspg-curtain-btn {
+  appearance: none !important;
+  border: none !important;
+  background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+  color: #ffffff !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  padding: 10px 18px !important;
+  border-radius: 10px !important;
+  cursor: pointer !important;
+  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35) !important;
+}
+
+#sspg-curtain-btn:hover {
+  filter: brightness(1.08) !important;
+}
+
+#sspg-curtain-hint {
+  margin-top: 12px !important;
+  font-size: 12px !important;
+  color: #94a3b8 !important;
+}
+
+/* Spotlight Mode Overlay */
+#sspg-spotlight-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483644 !important;
+  pointer-events: none !important;
+  background: rgba(9, 13, 24, 0.55) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+
+#sspg-spotlight-exit {
+  position: fixed !important;
+  top: 14px !important;
+  right: 16px !important;
+  z-index: 2147483647 !important;
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #6366f1 !important;
+  border-radius: 999px !important;
+  padding: 7px 14px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+#sspg-spotlight-exit:hover {
+  background: #1e293b !important;
+}
+
+/* Bookmarks Bar Reminder HUD */
+#sspg-hud-toast {
+  position: fixed !important;
+  top: 16px !important;
+  right: 16px !important;
+  z-index: 2147483647 !important;
+  background: rgba(15, 23, 42, 0.96) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(16, 185, 129, 0.65) !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 12.5px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45) !important;
+  max-width: 380px !important;
+}
+
+#sspg-hud-toast button {
+  background: none !important;
+  border: none !important;
+  color: #94a3b8 !important;
+  font-size: 16px !important;
+  cursor: pointer !important;
+  line-height: 1 !important;
+  padding: 0 2px !important;
+}
+
+/* Click-to-blur / Spotlight Element Picker */
+#sspg-picker-banner {
+  position: fixed !important;
+  top: 14px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483647 !important;
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #6366f1 !important;
+  border-radius: 999px !important;
+  padding: 9px 18px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+#sspg-picker-cancel {
+  appearance: none !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+}
+
+#sspg-picker-highlight {
+  position: fixed !important;
+  pointer-events: none !important;
+  z-index: 2147483645 !important;
+  border: 2px solid #818cf8 !important;
+  background: rgba(99, 102, 241, 0.16) !important;
+  border-radius: 4px !important;
+  transition: all 0.05s ease-out !important;
+}
