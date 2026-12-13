@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screen Share Privacy Guard — Auto-Mask Tabs &amp; Blur Sensitive Data</title>
+  <meta name="description" content="Chrome extension that automatically masks other tabs' titles, meta tags &amp; favicons, and blurs sensitive data, chats &amp; notifications during screen sharing.">
+  <!-- Paste Google Search Console verification meta tag below if using HTML tag verification -->
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/onkarchugh17/screen-share-privacy-guard/main/icons/icon128.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 15% 15%, #1e1b4b, #0b1120 55%, #022c22);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 36px 20px 64px; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 52px; flex-wrap: wrap; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    .nav-links a:hover { color: #818cf8; }
+    .hero { text-align: center; max-width: 760px; margin: 0 auto 56px; }
+    .pill {
+      display: inline-block; background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.5); color: #6ee7b7;
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.12; font-weight: 800; margin-bottom: 16px; }
+    .accent { color: #818cf8; }
+    .lead { font-size: 18px; color: #cbd5e1; margin-bottom: 28px; }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
+      border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 15px;
+    }
+    .btn-primary { background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; }
+    .btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px; margin-bottom: 48px;
+    }
+    .card {
+      background: rgba(17, 24, 39, 0.88); border: 1px solid #1e293b;
+      border-radius: 14px; padding: 22px;
+    }
+    .card h2 { font-size: 17px; margin-bottom: 8px; color: #f8fafc; }
+    .card p { font-size: 14px; color: #94a3b8; }
+    .shortcuts {
+      background: rgba(17, 24, 39, 0.88); border: 1px solid #1e293b;
+      border-radius: 14px; padding: 24px; margin-bottom: 48px;
+    }
+    .shortcuts h2 { font-size: 19px; margin-bottom: 14px; }
+    .sc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .sc-item {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 12px 14px; font-size: 13.5px;
+    }
+    kbd {
+      background: #1e293b; border: 1px solid #334155; border-radius: 6px;
+      padding: 2px 7px; font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+      color: #a5b4fc;
+    }
+    footer {
+      border-top: 1px solid #1e293b; padding-top: 24px; text-align: center;
+      font-size: 13px; color: #94a3b8; display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: #818cf8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand">🛡️ Screen Share Privacy Guard</div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/onkarchugh17/screen-share-privacy-guard/issues">Support</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <span class="pill">● 100% Local • Zero Data Collection</span>
+      <h1>Stop Leaking Tabs &amp; Secrets on <span class="accent">Screen Share</span></h1>
+      <p class="lead">
+        Automatically masks other browser tabs' titles, meta descriptions &amp; favicons, and blurs emails, API keys, chats, and balances the instant you start sharing your screen.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/onkarchugh17/screen-share-privacy-guard">View on GitHub</a>
+        <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h2>🎥 Auto Screen-Share Detection</h2>
+        <p>Hooks browser screen-share APIs (Google Meet, Zoom Web, Teams, Discord, Loom) to turn protection ON when sharing starts and restore everything when it stops.</p>
+      </div>
+      <div class="card">
+        <h2>🔒 Other Tabs Masking</h2>
+        <p>Replaces inactive tabs' titles, meta tags, and favicons with a neutral lock icon &amp; title, protected against SPA overwrites with a MutationObserver.</p>
+      </div>
+      <div class="card">
+        <h2>🛡️ Background Tab Curtain</h2>
+        <p>Keeps unwhitelisted background tabs behind a frosted blur curtain even if you switch tabs accidentally, until you click Reveal Tab.</p>
+      </div>
+      <div class="card">
+        <h2>🔑 Sensitive Data Auto-Blur</h2>
+        <p>Blurs emails, phone numbers, API keys/JWTs/.env secrets, password inputs, Luhn-verified cards, UPI IDs, IPv4 addresses, and currency balances.</p>
+      </div>
+      <div class="card">
+        <h2>💬 Chat, Search &amp; SaaS Presets</h2>
+        <p>Hides sidebars on Gmail, WhatsApp, Slack, Discord, Telegram &amp; AI chats, search history dropdowns, and account/balance badges on AWS, GCP, Stripe &amp; GitHub.</p>
+      </div>
+      <div class="card">
+        <h2>🔦 Spotlight &amp; Click-to-Blur</h2>
+        <p>Blur any specific element per site, spotlight a single section while blurring the rest of the page, block web notifications, and add custom keywords or /regex/ rules.</p>
+      </div>
+    </section>
+
+    <section id="shortcuts" class="shortcuts">
+      <h2>Keyboard Shortcuts</h2>
+      <div class="sc-grid">
+        <div class="sc-item"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd><br>Toggle Privacy Guard ON / OFF</div>
+        <div class="sc-item"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd><br>Reveal or re-curtain current tab</div>
+        <div class="sc-item"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd><br>Click-to-Blur Element Picker</div>
+        <div class="sc-item"><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd><br>Instant Panic Curtain</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Screen Share Privacy Guard — 100% Local Browser Extension</span>
+      <span>
+        <a href="privacy.html">Privacy Policy</a> ·
+        <a href="https://github.com/onkarchugh17/screen-share-privacy-guard/issues">Report Issue</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
